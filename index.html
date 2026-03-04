@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>이미지 검사</title>
+</head>
+<body>
+  <h2>얼굴 5% 이상 여부 검사</h2>
+
+  <input type="file" id="imageInput" />
+  <button onclick="upload()">검사하기</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    async function upload() {
+      const fileInput = document.getElementById("imageInput");
+      const file = fileInput.files[0];
+
+      const response = await fetch("/api/check", {
+        method: "POST",
+        body: file
+      });
+
+      const data = await response.json();
+      document.getElementById("result").innerText = "결과: " + data.result;
+    }
+  </script>
+</body>
+</html>
